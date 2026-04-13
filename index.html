@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Current Affairs One shot</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <style>
+  html, body { height: 100%; margin: 0; overflow: hidden; font-family: 'Outfit', sans-serif; }
+  * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+  .scroll-snap-container { scroll-snap-type: y mandatory; overflow-y: auto; height: 100%; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .scroll-snap-container::-webkit-scrollbar { display: none; }
+  .scroll-snap-item { scroll-snap-align: start; scroll-snap-stop: always; height: 100%; min-height: 100%; }
+  .glass { background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.12); }
+  .glass-dark { background: rgba(0,0,0,0.4); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+  .gradient-accent { background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899); }
+  .gradient-card { background: linear-gradient(145deg, rgba(99,102,241,0.15), rgba(168,85,247,0.1)); border: 1px solid rgba(168,85,247,0.2); }
+  .text-gradient { background: linear-gradient(135deg, #818cf8, #c084fc, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes scaleIn { from { opacity:0; transform:scale(0.9); } to { opacity:1; transform:scale(1); } }
+  @keyframes slideIn { from { transform:translateX(-100%); } to { transform:translateX(0); } }
+  @keyframes slideOut { from { transform:translateX(0); } to { transform:translateX(-100%); } }
+  @keyframes pulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.3); } }
+  @keyframes heartBurst { 0% { transform:scale(0); opacity:1; } 50% { transform:scale(1.5); opacity:0.8; } 100% { transform:scale(0); opacity:0; } }
+  .animate-fade-up { animation: fadeUp 0.5s ease-out forwards; }
+  .animate-scale-in { animation: scaleIn 0.4s ease-out forwards; }
+  .save-pulse { animation: pulse 0.4s ease-out; }
+  .menu-open { animation: slideIn 0.3s ease-out forwards; }
+  .menu-close { animation: slideOut 0.25s ease-in forwards; }
+  .reel-image-bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
+  .reel-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 40%, rgba(0,0,0,0.4) 100%); }
+  .category-chip { display: inline-flex; align-items: center; gap: 4px; padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
+  .toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); padding: 10px 24px; border-radius: 30px; font-size: 13px; font-weight: 500; z-index: 9999; pointer-events: none; transition: opacity 0.3s; }
+  input::placeholder { color: rgba(255,255,255,0.35); }
+  .admin-stat { background: linear-gradient(145deg, rgba(99,102,241,0.12), rgba(168,85,247,0.08)); border: 1px solid rgba(168,85,247,0.15); border-radius: 16px; padding: 16px; }
+  .admin-tab { display: none; }
+  .admin-tab.active { display: block; }
+  </style>
+  <script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        surface: '#0a0a0f',
+        card: '#12121a',
+        accent: '#8b5cf6',
+        pink: '#ec4899',
+      }
+    }
+  }
+}
+</script>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full bg-surface text-white">
+  <div id="app" class="h-full w-full relative overflow-hidden">
+   <!-- MAIN APP --> <!-- LOGIN SCREEN -->
+   <div id="loginScreen" class="h-full w-full fixed inset-0 z-[100] flex items-center justify-center p-6" style="background: linear-gradient(135deg, rgba(10,10,15,0.95), rgba(20,20,30,0.98));">
+    <div class="w-full max-w-sm animate-fade-up">
+     <div class="text-center mb-8">
+      <div class="w-16 h-16 gradient-accent rounded-2xl mx-auto mb-4 flex items-center justify-center animate-scale-in text-3xl">
+       ⚡
+      </div>
+      <h1 id="loginTitle" class="text-3xl font-800 mb-2 flex items-center justify-center gap-2">📰 Current Affairs One shot</h1>
+      <p id="loginTagline" class="text-sm text-white/40 flex items-center justify-center gap-1">📖 Swipe. Learn. Succeed.</p>
+     </div>
+     <form id="loginForm" class="space-y-4 mb-6">
+      <div>
+       <label for="loginName" class="text-xs font-600 text-white/50 mb-2 block uppercase tracking-wider flex items-center gap-1">👤 Full Name</label> <input id="loginName" type="text" placeholder="Enter your name" required class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-purple-500/50 transition-all">
+      </div>
+      <div>
+       <label for="loginMobile" class="text-xs font-600 text-white/50 mb-2 block uppercase tracking-wider flex items-center gap-1">📱 Mobile Number</label> <input id="loginMobile" type="tel" placeholder="10-digit mobile number" required class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-purple-500/50 transition-all">
+      </div><button type="submit" id="loginBtn" class="w-full py-3 rounded-xl gradient-accent text-white font-600 text-sm hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2">➡️ Continue to Reels</button>
+     </form>
+     <div class="relative mb-6">
+      <div class="absolute inset-0 flex items-center">
+       <div class="w-full h-px bg-white/10"></div>
+      </div>
+      <div class="relative flex justify-center">
+       <span class="px-3 bg-surface text-xs text-white/30">or</span>
+      </div>
+     </div><button type="button" onclick="loginAsGuest()" class="w-full py-3 rounded-xl border border-white/10 text-white text-sm font-600 hover:bg-white/5 transition-all flex items-center justify-center gap-2">✅ Browse as Guest</button>
+    </div>
+   </div>
+   <div id="mainApp" class="h-full w-full hidden">
+    <!-- TOP BAR -->
+    <header class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 py-3" style="background: linear-gradient(to bottom, rgba(0,0,0,0.6), transparent);">
+     <button id="menuBtn" class="w-9 h-9 flex items-center justify-center rounded-full glass text-xl" aria-label="Menu">👤</button>
+     <h2 id="headerTitle" class="text-sm font-700 tracking-wide flex items-center gap-2">⚡ CurrentReels</h2><button id="adminToggle" class="w-9 h-9 flex items-center justify-center rounded-full glass text-xl" aria-label="Admin">🔧</button>
+    </header><!-- REELS FEED -->
+    <div id="reelsFeed" class="scroll-snap-container h-full w-full"></div><!-- SAVED REELS VIEW -->
+    <div id="savedView" class="h-full w-full hidden overflow-y-auto p-4 pt-16">
+     <h2 class="text-xl font-700 mb-4 mt-2">Saved Reels</h2>
+     <div id="savedGrid" class="grid grid-cols-2 gap-3"></div>
+     <p id="noSaved" class="text-white/30 text-sm text-center mt-12 hidden">No saved reels yet. Tap ♡ on reels to save them!</p>
+    </div><!-- CATEGORIES VIEW -->
+    <div id="categoriesView" class="h-full w-full hidden overflow-y-auto p-4 pt-16">
+     <h2 class="text-xl font-700 mb-4 mt-2">Categories</h2>
+     <div id="categoriesGrid" class="grid grid-cols-2 gap-3"></div>
+    </div><!-- CATEGORY FILTERED VIEW -->
+    <div id="categoryFilterView" class="h-full w-full hidden">
+     <div class="fixed top-0 left-0 right-0 z-50 flex items-center gap-3 px-4 py-3" style="background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);">
+      <button onclick="showView('categoriesView')" class="w-9 h-9 flex items-center justify-center rounded-full glass text-lg">⬅️</button> <span id="filterCatTitle" class="text-sm font-600"></span>
+     </div>
+     <div id="categoryReelsFeed" class="scroll-snap-container h-full w-full"></div>
+    </div><!-- PROFILE VIEW -->
+    <div id="profileView" class="h-full w-full hidden overflow-y-auto p-4 pt-16">
+     <div class="mt-4 text-center">
+      <div class="w-20 h-20 gradient-accent rounded-full mx-auto flex items-center justify-center text-3xl font-800 mb-4" id="profileAvatar">
+       ?
+      </div>
+      <h2 id="profileName" class="text-xl font-700"></h2>
+      <p id="profileMobile" class="text-white/40 text-sm mt-1 font-mono"></p>
+      <div class="mt-6 glass rounded-2xl p-5 max-w-xs mx-auto">
+       <div class="text-3xl font-800 text-gradient" id="profileSavedCount">
+        0
+       </div>
+       <div class="text-xs text-white/40 mt-1 uppercase tracking-wider">
+        Saved Reels
+       </div>
+      </div>
+     </div>
+    </div><!-- ADMIN PANEL -->
+    <div id="adminView" class="h-full w-full hidden overflow-y-auto p-4 pt-16 pb-8">
+     <div class="flex items-center justify-between mb-5 mt-2">
+      <h2 class="text-xl font-700">🔧 Admin Panel</h2><button onclick="showView('reelsFeed')" class="text-xs text-white/40 glass px-3 py-1.5 rounded-full">Close</button>
+     </div><!-- Admin Tabs -->
+     <div class="flex gap-2 mb-6 border-b border-white/10"><button onclick="switchAdminTab('overview')" id="tabOverview" class="px-4 py-2 text-xs font-600 border-b-2 border-purple-500 text-white transition-all">📊 Overview</button> <button onclick="switchAdminTab('analytics')" id="tabAnalytics" class="px-4 py-2 text-xs font-600 border-b-2 border-transparent text-white/40 hover:text-white transition-all">📈 Analytics</button> <button onclick="switchAdminTab('manage')" id="tabManage" class="px-4 py-2 text-xs font-600 border-b-2 border-transparent text-white/40 hover:text-white transition-all">⚙️ Manage</button>
+     </div><!-- OVERVIEW TAB -->
+     <div id="overviewTab" class="admin-tab active"><!-- Stats -->
+      <div class="grid grid-cols-2 gap-3 mb-6">
+       <div class="admin-stat">
+        <div class="text-2xl font-800 text-gradient" id="statReels">
+         0
+        </div>
+        <div class="text-[10px] text-white/40 uppercase tracking-wider mt-1">
+         Total Reels
+        </div>
+       </div>
+       <div class="admin-stat">
+        <div class="text-2xl font-800 text-gradient" id="statSaves">
+         0
+        </div>
+        <div class="text-[10px] text-white/40 uppercase tracking-wider mt-1">
+         Total Saves
+        </div>
+       </div>
+       <div class="admin-stat">
+        <div class="text-2xl font-800 text-gradient" id="statCats">
+         0
+        </div>
+        <div class="text-[10px] text-white/40 uppercase tracking-wider mt-1">
+         Categories
+        </div>
+       </div>
+       <div class="admin-stat cursor-pointer hover:scale-[1.02] transition-all" onclick="showUsersModal()">
+        <div class="text-2xl font-800 text-gradient" id="statUsers">
+         1
+        </div>
+        <div class="text-[10px] text-white/40 uppercase tracking-wider mt-1">
+         Users
+        </div>
+        <div class="text-[9px] text-white/20 mt-1">
+         👆 Click to view
+        </div>
+       </div>
+      </div><!-- Add Reel -->
+      <div class="glass rounded-2xl p-4 mb-4">
+       <h3 class="text-sm font-600 mb-3 flex items-center gap-2">➕ Add New Reel</h3>
+       <form id="addReelForm" onsubmit="return false;" class="space-y-3">
+        <div>
+         <label for="reelImageUrl" class="text-[10px] text-white/40 uppercase tracking-wider mb-1 block flex items-center gap-1">🖼️ Image URL</label> <input id="reelImageUrl" type="url" placeholder="https://..." required class="w-full px-3 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white text-xs focus:outline-none focus:border-purple-500/50 transition-all">
+        </div>
+        <div>
+         <label for="reelCategory" class="text-[10px] text-white/40 uppercase tracking-wider mb-1 block flex items-center gap-1">🏷️ Category</label> <select id="reelCategory" required class="w-full px-3 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white text-xs focus:outline-none appearance-none"> <option value="">Select category</option> </select>
+        </div>
+        <div>
+         <label for="reelTitle" class="text-[10px] text-white/40 uppercase tracking-wider mb-1 block flex items-center gap-1">📝 Title</label> <input id="reelTitle" type="text" placeholder="Reel title" class="w-full px-3 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white text-xs focus:outline-none focus:border-purple-500/50 transition-all">
+        </div>
+        <div>
+         <label for="reelDesc" class="text-[10px] text-white/40 uppercase tracking-wider mb-1 block flex items-center gap-1">📄 Description</label> <textarea id="reelDesc" rows="2" placeholder="Brief description" class="w-full px-3 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white text-xs focus:outline-none focus:border-purple-500/50 transition-all resize-none"></textarea>
+        </div><button type="submit" id="addReelBtn" class="w-full py-2.5 rounded-lg gradient-accent text-white text-xs font-600 active:scale-[0.98] transition-all flex items-center justify-center gap-2">✈️ Add Reel</button>
+       </form>
+      </div><!-- Manage Categories -->
+      <div class="glass rounded-2xl p-4 mb-4">
+       <h3 class="text-sm font-600 mb-3 flex items-center gap-2">📁 Manage Categories</h3>
+       <form id="addCatForm" onsubmit="return false;" class="flex gap-2 mb-3">
+        <label for="newCatInput" class="sr-only">New category name</label> <input id="newCatInput" type="text" placeholder="New category name" required class="flex-1 px-3 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white text-xs focus:outline-none focus:border-purple-500/50 transition-all"> <button type="submit" class="px-4 py-2.5 rounded-lg gradient-accent text-xs font-600 shrink-0 flex items-center gap-1">➕ Add</button>
+       </form>
+       <div id="catList" class="space-y-2"></div>
+      </div><!-- Reel Management -->
+      <div class="glass rounded-2xl p-4">
+       <h3 class="text-sm font-600 mb-3 flex items-center gap-2">🎬 All Reels</h3>
+       <div id="adminReelList" class="space-y-2 max-h-60 overflow-y-auto"></div>
+       <p id="noAdminReels" class="text-white/30 text-xs text-center py-4">No reels yet. Add your first reel above!</p>
+      </div>
+     </div><!-- ANALYTICS TAB -->
+     <div id="analyticsTab" class="admin-tab space-y-4">
+      <div class="glass rounded-2xl p-5">
+       <h3 class="text-sm font-600 mb-4 flex items-center gap-2">📊 Analytics Overview</h3>
+       <div class="grid grid-cols-2 gap-3 mb-4">
+        <div class="bg-white/5 rounded-lg p-4 border border-white/10">
+         <div class="text-3xl font-800 text-gradient" id="totalViewsCount">
+          0
+         </div>
+         <div class="text-[10px] text-white/40 uppercase tracking-wider mt-1">
+          Total Views
+         </div>
+        </div>
+        <div class="bg-white/5 rounded-lg p-4 border border-white/10">
+         <div class="text-3xl font-800 text-gradient" id="totalSavesCount">
+          0
+         </div>
+         <div class="text-[10px] text-white/40 uppercase tracking-wider mt-1">
+          Total Saves
+         </div>
+        </div>
+        <div class="bg-white/5 rounded-lg p-4 border border-white/10">
+         <div class="text-3xl font-800 text-gradient" id="avgTimeCount">
+          0s
+         </div>
+         <div class="text-[10px] text-white/40 uppercase tracking-wider mt-1">
+          Avg Time/Reel
+         </div>
+        </div>
+        <div class="bg-white/5 rounded-lg p-4 border border-white/10">
+         <div class="text-3xl font-800 text-gradient" id="engagementCount">
+          0%
+         </div>
+         <div class="text-[10px] text-white/40 uppercase tracking-wider mt-1">
+          Engagement Rate
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="glass rounded-2xl p-5">
+       <h3 class="text-sm font-600 mb-4 flex items-center gap-2">⭐ Top Performing Reels</h3>
+       <div id="topReelsList" class="space-y-2 max-h-64 overflow-y-auto"></div>
+       <p id="noTopReels" class="text-white/30 text-xs text-center py-4">No reel data yet</p>
+      </div>
+      <div class="glass rounded-2xl p-5">
+       <h3 class="text-sm font-600 mb-4 flex items-center gap-2">🥧 Category Performance</h3>
+       <div id="categoryAnalytics" class="space-y-2 max-h-64 overflow-y-auto"></div>
+       <p id="noCatAnalytics" class="text-white/30 text-xs text-center py-4">No category data yet</p>
+      </div>
+     </div><!-- MANAGE TAB -->
+     <div id="manageTab" class="admin-tab space-y-4">
+      <div class="glass rounded-2xl p-4">
+       <h3 class="text-sm font-600 mb-3">All Reels Management</h3>
+       <div id="manageReelList" class="space-y-2 max-h-80 overflow-y-auto"></div>
+       <p id="noManageReels" class="text-white/30 text-xs text-center py-4">No reels yet</p>
+      </div>
+     </div>
+    </div><!-- USERS MODAL -->
+    <div id="usersModal" class="fixed inset-0 z-[70] hidden">
+     <div class="absolute inset-0 bg-black/80" onclick="closeUsersModal()"></div>
+     <div class="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-sm glass-dark rounded-2xl p-6 z-10">
+      <div class="flex items-center justify-between mb-4">
+       <h3 class="text-lg font-700 flex items-center gap-2">👥 Registered Users</h3><button onclick="closeUsersModal()" class="text-white/40 hover:text-white text-xl">✕</button>
+      </div>
+      <div id="usersList" class="space-y-2 max-h-96 overflow-y-auto"></div>
+      <p id="noUsers" class="text-white/30 text-xs text-center py-4">No users yet</p>
+     </div>
+    </div><!-- ADMIN LOCK SCREEN -->
+    <div id="adminLock" class="h-full w-full hidden flex items-center justify-center p-6">
+     <div class="w-full max-w-sm">
+      <div class="text-center mb-8">
+       <div class="w-14 h-14 gradient-accent rounded-2xl mx-auto mb-4 flex items-center justify-center text-2xl">
+        🔐
+       </div>
+       <h2 class="text-2xl font-700 mb-2">Admin Access</h2>
+       <p class="text-sm text-white/40">Enter password to unlock</p>
+      </div>
+      <form id="adminPassForm" class="space-y-4">
+       <div>
+        <label for="adminPassword" class="text-xs font-500 text-white/50 mb-1.5 block uppercase tracking-wider">🔑 Password</label> <input id="adminPassword" type="password" placeholder="Enter admin password" required class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-purple-500/50 transition-all">
+       </div><button type="submit" id="adminSubmitBtn" class="w-full py-3 rounded-xl gradient-accent text-white font-600 text-sm hover:opacity-90 active:scale-[0.98] transition-all">🔓 Unlock Admin</button>
+      </form><button onclick="showView('reelsFeed')" class="w-full mt-3 py-2.5 rounded-xl border border-white/10 text-white text-sm font-500 hover:bg-white/5 transition-all">Cancel</button>
+     </div>
+    </div><!-- SIDE MENU OVERLAY -->
+    <div id="menuOverlay" class="fixed inset-0 z-[60] hidden">
+     <div class="absolute inset-0 bg-black/60" onclick="closeMenu()"></div>
+     <nav id="menuPanel" class="absolute left-0 top-0 bottom-0 w-72 glass-dark p-6 pt-14">
+      <div class="flex items-center gap-3 mb-8">
+       <div class="w-10 h-10 gradient-accent rounded-full flex items-center justify-center text-lg font-700" id="menuAvatar">
+        👤
+       </div>
+       <div>
+        <div class="text-sm font-600" id="menuName">
+         User
+        </div>
+        <div class="text-[10px] text-white/30">
+         Learning daily
+        </div>
+       </div>
+      </div>
+      <div class="space-y-1">
+       <button onclick="showView('reelsFeed');closeMenu()" class="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-500 hover:bg-white/5 transition-all text-left">▶️ Reels</button> <button onclick="showView('savedView');closeMenu()" class="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-500 hover:bg-white/5 transition-all text-left">🔖 Saved Reels</button> <button onclick="showView('categoriesView');closeMenu()" class="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-500 hover:bg-white/5 transition-all text-left">📂 Categories</button> <button onclick="showView('profileView');closeMenu()" class="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-500 hover:bg-white/5 transition-all text-left">👤 Profile</button> <button onclick="logoutUser();closeMenu()" class="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-500 hover:bg-white/5 transition-all text-left text-red-400">🚪 Logout</button>
+      </div>
+     </nav>
+    </div>
+   </div><!-- TOAST -->
+   <div id="toast" class="toast glass text-white opacity-0">
+    Saved!
+   </div>
+  </div>
+  <script>
+// ===== STATE =====
+let currentUser = null;
+let allData = [];
+let currentView = 'reelsFeed';
+let currentAdminTab = 'overview';
+const STORAGE_KEY = 'currentUser_session';
+
+// ===== LOGIN =====
+function showLoginScreen() {
+  document.getElementById('loginScreen').classList.remove('hidden');
+  document.getElementById('mainApp').classList.add('hidden');
+}
+
+function hideLoginScreen() {
+  document.getElementById('loginScreen').classList.add('hidden');
+  document.getElementById('mainApp').classList.remove('hidden');
+}
+
+function loginAsGuest() {
+  currentUser = { name: 'Guest User', mobile: 'guest_' + Date.now() };
+  updateUI();
+  hideLoginScreen();
+  showToast('👋 Welcome, Guest!');
+}
+
+async function handleLogin(e) {
+  e.preventDefault();
+  const name = document.getElementById('loginName').value.trim();
+  const mobile = document.getElementById('loginMobile').value.trim();
+  
+  if (!name || !mobile) { showToast('Please fill all fields'); return; }
+  if (mobile.length < 10) { showToast('Enter valid 10-digit mobile number'); return; }
+  
+  currentUser = { name, mobile };
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(currentUser));
+  
+  document.getElementById('loginForm').reset();
+  updateUI();
+  hideLoginScreen();
+  showToast(`👋 Welcome, ${name}!`);
+}
+
+function updateUI() {
+  if (!currentUser) return;
+  document.getElementById('menuAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
+  document.getElementById('menuName').textContent = currentUser.name;
+}
+
+const defaultConfig = {
+  app_title: 'Current Affairs One shot',
+  tagline: 'Swipe. Learn. Succeed.',
+  guest_name: 'Guest User',
+  background_color: '#0a0a0f',
+  surface_color: '#12121a',
+  text_color: '#ffffff',
+  primary_action_color: '#8b5cf6',
+  secondary_action_color: '#ec4899'
+};
+
+// Helper getters
+function getReels() { return allData.filter(d => d.type === 'reel'); }
+function getCategories() { return [...new Set(getReels().map(r => r.category).filter(Boolean))]; }
+function getSaves() { return allData.filter(d => d.type === 'save' && d.user_mobile === currentUser?.mobile); }
+function isReelSaved(reelId) { return getSaves().some(s => s.reel_id === reelId); }
+
+// ===== ADMIN TABS =====
+function switchAdminTab(tab) {
+  currentAdminTab = tab;
+  document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(tab + 'Tab').classList.add('active');
+  
+  document.querySelectorAll('[id^="tab"]').forEach(b => b.id === 'tab' + tab.charAt(0).toUpperCase() + tab.slice(1) ? b.classList.add('border-purple-500') : b.classList.remove('border-purple-500'));
+  
+  if (tab === 'analytics') renderAnalytics();
+  if (tab === 'manage') renderManageTab();
+}
+
+// ===== ANALYTICS =====
+function renderAnalytics() {
+  const reels = getReels();
+  const saves = allData.filter(d => d.type === 'save');
+  
+  const totalViews = reels.reduce((sum, r) => sum + (r.view_count || 0), 0);
+  const totalSaves = saves.length;
+  const avgTime = reels.length > 0 ? Math.round(reels.reduce((sum, r) => sum + (r.time_spent || 0), 0) / reels.length) : 0;
+  const engagement = reels.length > 0 ? Math.round((totalSaves / Math.max(1, totalViews)) * 100) : 0;
+  
+  document.getElementById('totalViewsCount').textContent = totalViews.toLocaleString();
+  document.getElementById('totalSavesCount').textContent = totalSaves;
+  document.getElementById('avgTimeCount').textContent = avgTime + 's';
+  document.getElementById('engagementCount').textContent = engagement + '%';
+  
+  // Top performing reels
+  const topReels = [...reels].sort((a, b) => (b.view_count || 0) - (a.view_count || 0)).slice(0, 5);
+  const topReelsList = document.getElementById('topReelsList');
+  const noTopReels = document.getElementById('noTopReels');
+  topReelsList.innerHTML = '';
+  
+  if (topReels.length === 0) {
+    noTopReels.classList.remove('hidden');
+  } else {
+    noTopReels.classList.add('hidden');
+    topReels.forEach((reel, i) => {
+      const savesCount = allData.filter(s => s.type === 'save' && s.reel_id === reel.__backendId).length;
+      const card = document.createElement('div');
+      card.className = 'p-3 rounded-lg bg-white/5 border border-white/10';
+      card.innerHTML = `
+        <div class="flex items-start justify-between">
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-xs font-700 text-gradient">#${i+1}</span>
+              <span style="font-size:14px">⭐</span>
+              <p class="text-xs font-600 line-clamp-1">${reel.title || 'Untitled'}</p>
+            </div>
+            <p class="text-[10px] text-white/40">🏷️ ${reel.category || 'General'}</p>
+            <div class="flex gap-4 mt-2 text-[10px]">
+              <span class="text-white/60">👁️ ${reel.view_count || 0} views</span>
+              <span class="text-white/60">🔖 ${savesCount} saves</span>
+            </div>
+          </div>
+        </div>
+      `;
+      topReelsList.appendChild(card);
+    });
+  }
+  
+  // Category performance
+  const cats = getCategories();
+  const catAnalytics = document.getElementById('categoryAnalytics');
+  const noCatAnalytics = document.getElementById('noCatAnalytics');
+  catAnalytics.innerHTML = '';
+  
+  if (cats.length === 0) {
+    noCatAnalytics.classList.remove('hidden');
+  } else {
+    noCatAnalytics.classList.add('hidden');
+    cats.forEach(cat => {
+      const catReels = reels.filter(r => r.category === cat);
+      const catViews = catReels.reduce((sum, r) => sum + (r.view_count || 0), 0);
+      const catSaves = allData.filter(s => s.type === 'save' && catReels.some(r => r.__backendId === s.reel_id)).length;
+      
+      const card = document.createElement('div');
+      card.className = 'p-3 rounded-lg bg-white/5 border border-white/10';
+      card.innerHTML = `
+        <div class="flex items-start justify-between">
+          <div class="flex-1">
+            <p class="text-xs font-600">📁 ${cat}</p>
+            <p class="text-[10px] text-white/40 mt-1">📚 ${catReels.length} reel${catReels.length !== 1 ? 's' : ''}</p>
+          </div>
+          <div class="text-right">
+            <div class="text-sm font-700 text-gradient">👁️ ${catViews}</div>
+            <p class="text-[10px] text-white/40">views</p>
+            <div class="text-sm font-700 text-pink-400 mt-1">🔖 ${catSaves}</div>
+            <p class="text-[10px] text-white/40">saves</p>
+          </div>
+        </div>
+      `;
+      catAnalytics.appendChild(card);
+    });
+  }
+}
+
+function renderManageTab() {
+  const reels = getReels();
+  const manageReelList = document.getElementById('manageReelList');
+  const noManageReels = document.getElementById('noManageReels');
+  manageReelList.innerHTML = '';
+  
+  if (reels.length === 0) {
+    noManageReels.classList.remove('hidden');
+  } else {
+    noManageReels.classList.add('hidden');
+    reels.forEach(r => {
+      const savesCount = allData.filter(s => s.type === 'save' && s.reel_id === r.__backendId).length;
+      const d = document.createElement('div');
+      d.className = 'flex items-center justify-between px-3 py-2 rounded-lg bg-white/5 border border-white/10';
+      d.innerHTML = `<div class="flex-1 min-w-0">
+        <p class="text-xs font-500 truncate">▶️ ${r.title||'Untitled'}</p>
+        <p class="text-[10px] text-white/30">🏷️ ${r.category||'No category'} • 🔖 ${savesCount} saves • 👁️ ${r.view_count || 0} views</p>
+      </div>
+      <button onclick="deleteReel('${r.__backendId}')" class="ml-2 w-7 h-7 rounded-full flex items-center justify-center hover:bg-red-500/20 transition-all shrink-0 text-lg">🗑️</button>`;
+      manageReelList.appendChild(d);
+    });
+  }
+}
+
+// ===== ADMIN ACCESS =====
+let adminUnlocked = false;
+const ADMIN_PASSWORD = 'anup1997';
+
+function unlockAdmin() {
+  showView('adminLock');
+  setTimeout(() => {
+    const passInput = document.getElementById('adminPassword');
+    if (passInput) passInput.focus();
+  }, 100);
+}
+
+function handleAdminSubmit(e) {
+  e.preventDefault();
+  const pass = document.getElementById('adminPassword').value;
+  if (pass === ADMIN_PASSWORD) {
+    adminUnlocked = true;
+    document.getElementById('adminPassword').value = '';
+    showView('adminView');
+    renderAdmin();
+  } else {
+    showToast('❌ Incorrect password');
+    document.getElementById('adminPassword').value = '';
+  }
+}
+
+// ===== TOAST =====
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.opacity = '1';
+  setTimeout(() => t.style.opacity = '0', 1800);
+}
+function showView(viewId) {
+  ['reelsFeed','savedView','categoriesView','categoryFilterView','profileView','adminView','adminLock'].forEach(v => {
+    document.getElementById(v).classList.toggle('hidden', v !== viewId);
+  });
+  currentView = viewId;
+  const header = document.querySelector('header');
+  header.style.display = (viewId === 'categoryFilterView') ? 'none' : '';
+  if (viewId === 'savedView') renderSaved();
+  if (viewId === 'categoriesView') renderCategories();
+  if (viewId === 'profileView') renderProfile();
+  if (viewId === 'adminView' && !adminUnlocked) unlockAdmin();
+  if (viewId === 'adminView' && adminUnlocked) renderAdmin();
+  if (viewId === 'reelsFeed') renderReelsFeed(getReels(), 'reelsFeed');
+}
+
+function logoutUser() {
+  currentUser = null;
+  adminUnlocked = false;
+  localStorage.removeItem(STORAGE_KEY);
+  showLoginScreen();
+  showToast('Logged out successfully');
+}
+
+// ===== MENU =====
+function openMenu() {
+  const o = document.getElementById('menuOverlay');
+  const p = document.getElementById('menuPanel');
+  o.classList.remove('hidden');
+  p.classList.remove('menu-close');
+  p.classList.add('menu-open');
+}
+function closeMenu() {
+  const o = document.getElementById('menuOverlay');
+  const p = document.getElementById('menuPanel');
+  p.classList.remove('menu-open');
+  p.classList.add('menu-close');
+  setTimeout(() => o.classList.add('hidden'), 250);
+}
+
+// ===== REELS RENDERING =====
+const categoryColors = {};
+const colorPalette = [
+  'rgba(99,102,241,0.7)', 'rgba(236,72,153,0.7)', 'rgba(16,185,129,0.7)',
+  'rgba(245,158,11,0.7)', 'rgba(59,130,246,0.7)', 'rgba(239,68,68,0.7)',
+  'rgba(139,92,246,0.7)', 'rgba(6,182,212,0.7)'
+];
+let colorIdx = 0;
+function getCatColor(cat) {
+  if (!categoryColors[cat]) { categoryColors[cat] = colorPalette[colorIdx % colorPalette.length]; colorIdx++; }
+  return categoryColors[cat];
+}
+
+function createReelElement(reel) {
+  const saved = isReelSaved(reel.__backendId);
+  const div = document.createElement('div');
+  div.className = 'scroll-snap-item relative w-full';
+  div.dataset.reelId = reel.__backendId;
+
+  const gradient = reel.image_url
+    ? ''
+    : `background: linear-gradient(135deg, ${getCatColor(reel.category || 'General')}, rgba(10,10,15,0.95));`;
+
+  div.innerHTML = `
+    ${reel.image_url ? `<div class="reel-image-bg" style="background-image:url('${reel.image_url}')"></div>` : ''}
+    <div class="reel-overlay" ${!reel.image_url ? `style="${gradient}"` : ''}></div>
+    <div class="absolute inset-0 flex flex-col justify-between p-4 pt-16 pb-8 z-10">
+      <div>
+        <button onclick="filterByCategory('${(reel.category||'').replace(/'/g,"\\'")}')" class="category-chip glass" style="color:white;">
+          <span style="width:6px;height:6px;border-radius:50%;background:${getCatColor(reel.category||'General')};display:inline-block"></span>
+          ${reel.category || 'General'}
+        </button>
+      </div>
+      <div class="flex items-end justify-between">
+        <div class="flex-1 pr-4">
+          <h3 class="text-lg font-700 leading-tight mb-1.5">▶️ ${reel.title || 'Current Affairs Update'}</h3>
+          <p class="text-xs text-white/50 leading-relaxed line-clamp-3">📚 ${reel.description || ''}</p>
+        </div>
+        <div class="flex flex-col items-center gap-4">
+          <button onclick="toggleSave('${reel.__backendId}', this)" class="flex flex-col items-center gap-1 save-btn" aria-label="Save">
+            <div class="w-11 h-11 rounded-full glass flex items-center justify-center text-xl ${saved ? 'gradient-accent' : ''}">
+              ${saved ? '🔖' : '🔖'}
+            </div>
+            <span class="text-[10px] text-white/50">${saved ? 'Saved' : 'Save'}</span>
+          </button>
+        </div>
+      </div>
+    </div>`;
+  return div;
+}
+
+function renderReelsFeed(reels, containerId) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = '';
+  if (reels.length === 0) {
+    container.innerHTML = `<div class="scroll-snap-item flex items-center justify-center">
+      <div class="text-center p-8">
+        <div class="w-16 h-16 rounded-full glass mx-auto mb-4 flex items-center justify-center text-3xl">🎬</div>
+        <p class="text-white/30 text-sm">No reels yet.<br>Add content from the Admin panel.</p>
+      </div></div>`;
+  } else {
+    reels.forEach(r => container.appendChild(createReelElement(r)));
+  }
+}
+
+// ===== SAVE =====
+async function toggleSave(reelId, btn) {
+  if (!currentUser) return;
+  const existing = getSaves().find(s => s.reel_id === reelId);
+  if (existing) {
+    btn.querySelector('div').classList.add('save-pulse');
+    const res = await window.dataSdk.delete(existing);
+    if (res.isOk) showToast('Removed from saved');
+  } else {
+    if (allData.filter(d => d.type === 'save').length >= 9999) { showToast('Save limit reached (9999)'); return; }
+    btn.querySelector('div').classList.add('save-pulse', 'gradient-accent');
+    const res = await window.dataSdk.create({ type: 'save', reel_id: reelId, user_name: currentUser.name, user_mobile: currentUser.mobile, saved_at: new Date().toISOString(), category: '', title: '', description: '', image_url: '', view_count: 0, time_spent: 0 });
+    if (res.isOk) showToast('Saved!');
+  }
+  setTimeout(() => btn.querySelector('div')?.classList.remove('save-pulse'), 400);
+}
+
+// ===== SAVED VIEW =====
+function renderSaved() {
+  const saves = getSaves();
+  const grid = document.getElementById('savedGrid');
+  const noSaved = document.getElementById('noSaved');
+  grid.innerHTML = '';
+  if (saves.length === 0) { noSaved.classList.remove('hidden'); return; }
+  noSaved.classList.add('hidden');
+  saves.forEach(s => {
+    const reel = getReels().find(r => r.__backendId === s.reel_id);
+    if (!reel) return;
+    const card = document.createElement('div');
+    card.className = 'rounded-xl overflow-hidden relative aspect-[3/4] cursor-pointer animate-scale-in';
+    card.onclick = () => { showView('reelsFeed'); setTimeout(() => { const el = document.querySelector(`[data-reel-id="${reel.__backendId}"]`); if (el) el.scrollIntoView(); }, 100); };
+    const bg = reel.image_url ? `background-image:url('${reel.image_url}');background-size:cover;background-position:center;` : `background:linear-gradient(135deg,${getCatColor(reel.category||'General')},#0a0a0f);`;
+    card.innerHTML = `<div class="absolute inset-0" style="${bg}"></div><div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+      <div class="absolute bottom-0 left-0 right-0 p-3 z-10"><p class="text-xs font-600 line-clamp-2">▶️ ${reel.title||'Untitled'}</p><p class="text-[10px] text-white/40 mt-0.5">🏷️ ${reel.category||''}</p></div>`;
+    grid.appendChild(card);
+  });
+}
+
+// ===== CATEGORIES VIEW =====
+function renderCategories() {
+  const cats = getCategories();
+  const grid = document.getElementById('categoriesGrid');
+  grid.innerHTML = '';
+  if (cats.length === 0) { grid.innerHTML = '<p class="text-white/30 text-sm col-span-2 text-center mt-8">No categories yet.</p>'; return; }
+  cats.forEach((cat, i) => {
+    const count = getReels().filter(r => r.category === cat).length;
+    const card = document.createElement('div');
+    card.className = 'gradient-card rounded-2xl p-4 cursor-pointer hover:scale-[1.02] transition-all animate-scale-in';
+    card.style.animationDelay = `${i * 0.05}s`;
+    card.onclick = () => filterByCategory(cat);
+    card.innerHTML = `<div class="w-8 h-8 rounded-lg flex items-center justify-center mb-3 text-lg" style="background:${getCatColor(cat)}">🔖</div>
+      <h3 class="text-sm font-600">📁 ${cat}</h3><p class="text-[10px] text-white/30 mt-1">📚 ${count} reel${count!==1?'s':''}</p>`;
+    grid.appendChild(card);
+  });
+}
+
+function filterByCategory(cat) {
+  document.getElementById('filterCatTitle').textContent = cat;
+  const filtered = getReels().filter(r => r.category === cat);
+  showView('categoryFilterView');
+  renderReelsFeed(filtered, 'categoryReelsFeed');
+}
+
+// ===== PROFILE =====
+function renderProfile() {
+  if (!currentUser) return;
+  document.getElementById('profileAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
+  document.getElementById('profileName').textContent = currentUser.name;
+  document.getElementById('profileMobile').textContent = currentUser.mobile;
+  document.getElementById('profileSavedCount').textContent = getSaves().length;
+}
+
+// ===== ADMIN =====
+function renderAdmin() {
+  const reels = getReels();
+  const saves = allData.filter(d => d.type === 'save');
+  const users = [...new Set(allData.filter(d => d.type === 'save').map(d => d.user_mobile))];
+  
+  document.getElementById('statReels').textContent = reels.length;
+  document.getElementById('statSaves').textContent = saves.length;
+  document.getElementById('statCats').textContent = getCategories().length;
+  document.getElementById('statUsers').textContent = users.length;
+
+  // Category dropdown
+  const sel = document.getElementById('reelCategory');
+  const currentVal = sel.value;
+  sel.innerHTML = '<option value="">Select category</option>';
+  getCategories().forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = c; sel.appendChild(o); });
+  sel.value = currentVal;
+
+  // Category list
+  const catList = document.getElementById('catList');
+  catList.innerHTML = '';
+  getCategories().forEach(cat => {
+    const d = document.createElement('div');
+    d.className = 'flex items-center justify-between px-3 py-2 rounded-lg bg-white/5';
+    d.innerHTML = `<span class="text-xs font-500">📁 ${cat}</span><span class="text-[10px] text-white/30">${getReels().filter(r=>r.category===cat).length} reels</span>`;
+    catList.appendChild(d);
+  });
+}
+
+async function deleteReel(id) {
+  const reel = allData.find(d => d.__backendId === id);
+  if (!reel) return;
+  const res = await window.dataSdk.delete(reel);
+  if (res.isOk) showToast('Reel deleted');
+}
+
+// ===== USERS MODAL =====
+function showUsersModal() {
+  const modal = document.getElementById('usersModal');
+  modal.classList.remove('hidden');
+  renderUsersList();
+}
+
+function closeUsersModal() {
+  document.getElementById('usersModal').classList.add('hidden');
+}
+
+function renderUsersList() {
+  const usersList = document.getElementById('usersList');
+  const noUsers = document.getElementById('noUsers');
+  usersList.innerHTML = '';
+  
+  const userMobiles = [...new Set(allData.filter(d => d.type === 'save').map(d => d.user_mobile))];
+  
+  if (userMobiles.length === 0) {
+    noUsers.classList.remove('hidden');
+    return;
+  }
+  
+  noUsers.classList.add('hidden');
+  
+  userMobiles.forEach(mobile => {
+    const saveRecords = allData.filter(d => d.type === 'save' && d.user_mobile === mobile);
+    const userName = saveRecords[0]?.user_name || 'Unknown';
+    const saveCount = saveRecords.length;
+    
+    const userCard = document.createElement('div');
+    userCard.className = 'p-3 rounded-lg bg-white/5 border border-white/10';
+    userCard.innerHTML = `
+      <div class="flex items-start justify-between">
+        <div class="flex-1">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-full gradient-accent flex items-center justify-center text-sm font-700">👤</div>
+            <div class="flex-1">
+              <p class="text-sm font-600">${userName}</p>
+              <p class="text-xs text-white/40 font-mono">📱 ${mobile}</p>
+            </div>
+          </div>
+          <p class="text-[10px] text-white/30 mt-2">🔖 ${saveCount} saved reel${saveCount !== 1 ? 's' : ''}</p>
+        </div>
+      </div>
+    `;
+    usersList.appendChild(userCard);
+  });
+}
+
+// ===== DATA SDK =====
+const dataHandler = {
+  onDataChanged(data) {
+    allData = data;
+    // Refresh current view
+    if (currentView === 'reelsFeed') renderReelsFeed(getReels(), 'reelsFeed');
+    if (currentView === 'savedView') renderSaved();
+    if (currentView === 'categoriesView') renderCategories();
+    if (currentView === 'profileView') renderProfile();
+    if (currentView === 'adminView' && currentAdminTab === 'overview') renderAdmin();
+    if (currentView === 'adminView' && currentAdminTab === 'analytics') renderAnalytics();
+    if (currentView === 'adminView' && currentAdminTab === 'manage') renderManageTab();
+  }
+};
+
+// ===== ELEMENT SDK =====
+window.elementSdk.init({
+  defaultConfig,
+  onConfigChange: async (config) => {
+    const title = config.app_title || defaultConfig.app_title;
+    const tagline = config.tagline || defaultConfig.tagline;
+    const guestName = config.guest_name || defaultConfig.guest_name;
+    const bg = config.background_color || defaultConfig.background_color;
+    const surface = config.surface_color || defaultConfig.surface_color;
+    const text = config.text_color || defaultConfig.text_color;
+    const primary = config.primary_action_color || defaultConfig.primary_action_color;
+    const secondary = config.secondary_action_color || defaultConfig.secondary_action_color;
+
+    document.body.style.backgroundColor = bg;
+    document.body.style.color = text;
+
+    const ht = document.getElementById('headerTitle');
+    if (ht) ht.textContent = '⚡ ' + title;
+    
+    if (!currentUser || currentUser.name === 'Guest User') {
+      currentUser = { name: guestName, mobile: 'guest_' + Date.now() };
+      document.getElementById('menuAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
+      document.getElementById('menuName').textContent = currentUser.name;
+    }
+  },
+  mapToCapabilities: (config) => ({
+    recolorables: [
+      { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+      { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+      { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+      { get: () => config.primary_action_color || defaultConfig.primary_action_color, set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+      { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } },
+    ],
+    borderables: [],
+    fontEditable: { get: () => config.font_family || 'Outfit', set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+    fontSizeable: { get: () => config.font_size || 14, set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } },
+  }),
+  mapToEditPanelValues: (config) => new Map([
+    ['app_title', config.app_title || defaultConfig.app_title],
+    ['tagline', config.tagline || defaultConfig.tagline],
+    ['guest_name', config.guest_name || defaultConfig.guest_name],
+  ])
+});
+
+// ===== INIT =====
+(async () => {
+  const res = await window.dataSdk.init(dataHandler);
+  if (!res.isOk) console.error('Data SDK init failed');
+
+  // Check for saved login
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) {
+    currentUser = JSON.parse(saved);
+    updateUI();
+    hideLoginScreen();
+    renderReelsFeed(getReels(), 'reelsFeed');
+  } else {
+    showLoginScreen();
+  }
+
+  // Login form
+  document.getElementById('loginForm').addEventListener('submit', handleLogin);
+
+  // Admin form
+  document.getElementById('adminPassForm').addEventListener('submit', handleAdminSubmit);
+
+  // Menu
+  document.getElementById('menuBtn').addEventListener('click', openMenu);
+  document.getElementById('adminToggle').addEventListener('click', () => {
+    if (!adminUnlocked) {
+      unlockAdmin();
+    } else {
+      showView('adminView');
+      renderAdmin();
+    }
+  });
+
+  // Add reel form
+  document.getElementById('addReelForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (allData.filter(d => d.type === 'reel').length >= 9999) { showToast('Reel limit reached (9999)'); return; }
+    const url = document.getElementById('reelImageUrl').value.trim();
+    const cat = document.getElementById('reelCategory').value;
+    const title = document.getElementById('reelTitle').value.trim();
+    const desc = document.getElementById('reelDesc').value.trim();
+    if (!cat) { showToast('Select a category'); return; }
+    const btn = document.getElementById('addReelBtn');
+    btn.textContent = 'Adding...'; btn.disabled = true;
+    const res = await window.dataSdk.create({ type: 'reel', image_url: url, category: cat, title: title || 'Untitled', description: desc, user_name: '', user_mobile: '', reel_id: '', saved_at: '', view_count: 0, time_spent: 0 });
+    btn.textContent = 'Add Reel'; btn.disabled = false;
+    if (res.isOk) { showToast('Reel added!'); document.getElementById('addReelForm').reset(); }
+    else showToast('Error adding reel');
+  });
+
+  // Add category
+  document.getElementById('addCatForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = document.getElementById('newCatInput').value.trim();
+    if (!name) return;
+    if (getCategories().includes(name)) { showToast('Category exists'); return; }
+    if (allData.filter(d => d.type === 'reel').length >= 9999) { showToast('Reel limit reached'); return; }
+    const res = await window.dataSdk.create({ type: 'reel', image_url: '', category: name, title: `Welcome to ${name}`, description: 'First reel in this category', user_name: '', user_mobile: '', reel_id: '', saved_at: '', view_count: 0, time_spent: 0 });
+    if (res.isOk) { showToast('Category added!'); document.getElementById('newCatInput').value = ''; }
+  });
+})();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9eb86ee7e76554c2',t:'MTc3NjA2MTk0My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
